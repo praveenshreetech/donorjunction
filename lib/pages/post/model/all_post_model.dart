@@ -1,0 +1,111 @@
+// To parse this JSON data, do
+//
+//     final allPostModel = allPostModelFromJson(jsonString);
+
+import 'dart:convert';
+
+AllPostModel allPostModelFromJson(String str) =>
+    AllPostModel.fromJson(json.decode(str));
+
+String allPostModelToJson(AllPostModel data) => json.encode(data.toJson());
+
+class AllPostModel {
+  int? status;
+  bool? success;
+  List<PostData>? data;
+
+  AllPostModel({
+    this.status,
+    this.success,
+    this.data,
+  });
+
+  factory AllPostModel.fromJson(Map<String, dynamic> json) => AllPostModel(
+        status: json["status"],
+        success: json["success"],
+        data: json["data"] == null
+            ? []
+            : List<PostData>.from(
+                json["data"]!.map((x) => PostData.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "status": status,
+        "success": success,
+        "data": data == null
+            ? []
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
+}
+
+class PostData {
+  String? id;
+  String? bloodGroup;
+  String? unit;
+  String? image;
+  String? validDate;
+  String? description;
+  String? publisherId;
+  String? address;
+  String? publisherType;
+  String? status;
+  String? latitude;
+  String? longitude;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+
+  PostData({
+    this.id,
+    this.bloodGroup,
+    this.unit,
+    this.image,
+    this.validDate,
+    this.description,
+    this.publisherId,
+    this.address,
+    this.publisherType,
+    this.status,
+    this.latitude,
+    this.longitude,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory PostData.fromJson(Map<String, dynamic> json) => PostData(
+        id: json["id"],
+        bloodGroup: json["blood_group"],
+        unit: json["unit"],
+        image: json["image"],
+        validDate: json["valid_date"],
+        description: json["description"],
+        publisherId: json["publisher_id"],
+        address: json["address"],
+        publisherType: json["publisher_type"],
+        status: json["status"],
+        latitude: json["latitude"],
+        longitude: json["longitude"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "blood_group": bloodGroup,
+        "unit": unit,
+        "image": image,
+        "valid_date": validDate,
+        "description": description,
+        "publisher_id": publisherId,
+        "address": address,
+        "publisher_type": publisherType,
+        "status": status,
+        "latitude": latitude,
+        "longitude": longitude,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+      };
+}

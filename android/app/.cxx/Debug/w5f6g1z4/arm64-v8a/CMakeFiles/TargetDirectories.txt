@@ -1,0 +1,2 @@
+D:/fultterproject/donorjunction/android/app/.cxx/Debug/w5f6g1z4/arm64-v8a/CMakeFiles/edit_cache.dir
+D:/fultterproject/donorjunction/android/app/.cxx/Debug/w5f6g1z4/arm64-v8a/CMakeFiles/rebuild_cache.dir
