@@ -72,18 +72,18 @@ class PostData {
   });
 
   factory PostData.fromJson(Map<String, dynamic> json) => PostData(
-        id: json["id"],
-        bloodGroup: json["blood_group"],
-        unit: json["unit"],
-        image: json["image"],
-        validDate: json["valid_date"],
-        description: json["description"],
-        publisherId: json["publisher_id"],
-        address: json["address"],
-        publisherType: json["publisher_type"],
-        status: json["status"],
-        latitude: json["latitude"],
-        longitude: json["longitude"],
+        id: json["id"]?.toString(),
+        bloodGroup: json["blood_group"]?.toString(),
+        unit: json["unit"]?.toString(),
+        image: json["image"]?.toString(),
+        validDate: json["valid_date"]?.toString(),
+        description: json["description"]?.toString(),
+        publisherId: json["publisher_id"]?.toString(),
+        address: json["address"]?.toString(),
+        publisherType: json["publisher_type"]?.toString(),
+        status: json["status"]?.toString(),
+        latitude: json["latitude"]?.toString(),
+        longitude: json["longitude"]?.toString(),
         createdAt: json["created_at"] == null
             ? null
             : DateTime.parse(json["created_at"]),

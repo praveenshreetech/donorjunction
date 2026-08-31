@@ -21,6 +21,7 @@ class LoginController extends GetxController {
   RxInt secondsRemaining = 30.obs;
   Rx<DonorData> donor = DonorData().obs;
   late Timer timer;
+  RxBool isloading = false.obs;
   late final SmsRetriever smsRetriever;
 
   mobilenumberpage() {
@@ -34,24 +35,32 @@ class LoginController extends GetxController {
 
   sendotp(bool onNext) async {
     if (numbercontroller.text.trim().length == 10) {
-      MobileNumberModel mobileNumberModel = MobileNumberModel(
-        mobile_number: numbercontroller.text.trim(),
-      );
-      var result = await NetworkHandler.post(
-          mobileNumberModel.tomap(), "${AppString.baseUrl}login");
+      try {
+        isloading.value = true;
+        MobileNumberModel mobileNumberModel = MobileNumberModel(
+          mobile_number: numbercontroller.text.trim(),
+        );
+        var result = await NetworkHandler.post(
+            mobileNumberModel.tomap(), "${AppString.baseUrl}login");
 
-      if (result['success']) {
-        NeedFunction.toastmsg('OTP sending...');
-        secondsRemaining.value = 30;
-        resendtime();
-        if (onNext) {
-          smsRetriever = SmsRetrieverImpl(
-            SmartAuth(),
-          );
-          Get.toNamed(AppRouters.otp);
+        if (result['success']) {
+          NeedFunction.toastmsg('OTP sending...');
+          secondsRemaining.value = 30;
+          resendtime();
+          if (onNext) {
+            smsRetriever = SmsRetrieverImpl(
+              SmartAuth(),
+            );
+            Get.toNamed(AppRouters.otp);
+          }
+        } else {
+          NeedFunction.toastmsg(
+              result['message'] ?? 'Something went wrong. Please try again.');
         }
-      } else {
-        NeedFunction.toastmsg('Something went wrong. Please try again.');
+      } catch (e) {
+        NeedFunction.toastmsg("Error: $e");
+      } finally {
+        isloading.value = false;
       }
     } else {
       NeedFunction.toastmsg('Mobile number must be 10 digits.');

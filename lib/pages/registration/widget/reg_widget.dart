@@ -121,7 +121,7 @@ class DropdownContainer extends StatelessWidget {
                 SizedBox(
                     width: 180.w,
                     child: DropdownButtonFormField(
-                        value: valuename.value,
+                        initialValue: valuename.value,
                         iconSize: 0,
                         style: NeedFunction.fontstyle(
                           TextStyle(

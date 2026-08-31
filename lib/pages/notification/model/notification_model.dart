@@ -65,12 +65,12 @@ class NotificationData {
 
   factory NotificationData.fromJson(Map<String, dynamic> json) =>
       NotificationData(
-        id: json["id"],
-        publisher: json["publisher"],
-        dId: json["d_id"],
-        postId: json["post_id"],
-        content: json["content"],
-        status: json["status"],
+        id: json["id"]?.toString(),
+        publisher: json["publisher"]?.toString(),
+        dId: json["d_id"]?.toString(),
+        postId: json["post_id"]?.toString(),
+        content: json["content"]?.toString(),
+        status: json["status"]?.toString(),
         createdAt: json["created_at"] == null
             ? null
             : DateTime.parse(json["created_at"]),

@@ -22,7 +22,15 @@ Widget tipsContainer(TipsData tips) {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Image.network("${AppString.tipsUrl}${tips.image}"),
+            Image.network(
+              "${AppString.tipsUrl}${tips.image}",
+              width: 50.w,
+              height: 50.h,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Icon(Icons.broken_image, size: 50.w, color: Colors.grey);
+              },
+            ),
             SizedBox(
               width: 150.w,
               child: Text(

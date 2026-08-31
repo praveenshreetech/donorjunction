@@ -16,25 +16,31 @@ class ChatListController extends GetxController {
   RxInt tabIndex = 1.obs;
 
   getChatList() async {
-    isloading(true);
-    SharedPreferences preferences = await SharedPreferences.getInstance();
-    var id = preferences.getString('id');
-    var results = await NetworkHandler.post(
-        {'id': "$id"}, "${AppString.chatURI}/getchatList");
-    if (results['status'] == 200) {
-      ChatListModel chatListModel = ChatListModel.fromJson(results);
-      dChatList.value = chatListModel.data ?? [];
-      hChatList.value = chatListModel.data1 ?? [];
-      chatDonors.clear();
-      for (var i = 0; i < dChatList.length; i++) {
-        getchatuserdata(dChatList[i].senderId ?? "");
+    try {
+      isloading(true);
+      SharedPreferences preferences = await SharedPreferences.getInstance();
+      var id = preferences.getString('id');
+      var results = await NetworkHandler.post(
+          {'id': "$id"}, "${AppString.chatURI}getchatList");
+      if (results['status'].toString() == "200") {
+        ChatListModel chatListModel = ChatListModel.fromJson(results);
+        dChatList.value = chatListModel.data ?? [];
+        hChatList.value = chatListModel.data1 ?? [];
+        chatDonors.clear();
+        chatHospitals.clear();
+        for (var i = 0; i < dChatList.length; i++) {
+          await getchatuserdata(dChatList[i].senderId ?? "");
+        }
+        for (var i = 0; i < hChatList.length; i++) {
+          await getchatHospital(hChatList[i].hid ?? "");
+        }
+      } else {
+        dChatList.value = [];
+        hChatList.value = [];
       }
-      for (var i = 0; i < hChatList.length; i++) {
-        getchatHospital(hChatList[i].hid ?? "");
-      }
-      isloading(false);
-    } else {
-      dChatList.value = [];
+    } catch (e) {
+      print("Error fetching chat list: $e");
+    } finally {
       isloading(false);
     }
   }

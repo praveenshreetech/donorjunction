@@ -53,8 +53,8 @@ class DonorChatList {
   });
 
   factory DonorChatList.fromJson(Map<String, dynamic> json) => DonorChatList(
-        senderId: json["sender_id"],
-        receiverId: json["receiver_id"],
+        senderId: json["sender_id"]?.toString(),
+        receiverId: json["receiver_id"]?.toString(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -71,7 +71,7 @@ class HChatList {
   });
 
   factory HChatList.fromJson(Map<String, dynamic> json) => HChatList(
-        hid: json["hid"],
+        hid: json["hid"]?.toString(),
       );
 
   Map<String, dynamic> toJson() => {

@@ -62,12 +62,12 @@ class TipsData {
   });
 
   factory TipsData.fromJson(Map<String, dynamic> json) => TipsData(
-        id: json["id"],
-        category: json["category"],
-        title: json["title"],
-        image: json["image"],
-        description: json["description"],
-        status: json["status"],
+        id: json["id"]?.toString(),
+        category: json["category"]?.toString(),
+        title: json["title"]?.toString(),
+        image: json["image"]?.toString(),
+        description: json["description"]?.toString(),
+        status: json["status"]?.toString(),
         createdAt: json["created_at"] == null
             ? null
             : DateTime.parse(json["created_at"]),

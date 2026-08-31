@@ -28,7 +28,13 @@ class MobileNumber extends StatelessWidget {
             SizedBox(
               height: 30.h,
             ),
-            CircleBtn(ontap: () => logincontroller.sendotp(true)),
+            Obx(
+              () => logincontroller.isloading.value
+                  ? const CircularProgressIndicator(
+                      color: Colors.red,
+                    )
+                  : CircleBtn(ontap: () => logincontroller.sendotp(true)),
+            ),
           ],
         ),
       ),

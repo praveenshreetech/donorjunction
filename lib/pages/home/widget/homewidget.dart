@@ -117,6 +117,10 @@ Widget slider(RxList<TipsData> tipsdata) {
                   "${AppString.tipsUrl}${tipsdata[index].image}",
                   width: 125.w,
                   height: 125.h,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Icon(Icons.broken_image, size: 125.w, color: Colors.grey);
+                  },
                 ),
                 SizedBox(
                   width: 5.w,

@@ -9,17 +9,22 @@ class CertificationController extends GetxController {
   RxBool isLoading = false.obs;
 
   getAllcertifi() async {
-    isLoading(true);
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    var id = prefs.getString("id");
-    var result =
-        await NetworkHandler.get("${AppString.baseUrl}getmyAllCertificate/$id");
-    if (result['success']) {
-      CertificationModel certificationModel =
-          CertificationModel.fromJson(result);
-      certificationList.value = certificationModel.data ?? [];
-      isLoading(false);
-    } else {
+    try {
+      isLoading(true);
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      var id = prefs.getString("id");
+      var result = await NetworkHandler.get(
+          "${AppString.baseUrl}getmyAllCertificate/$id");
+      if (result['success']) {
+        CertificationModel certificationModel =
+            CertificationModel.fromJson(result);
+        certificationList.value = certificationModel.data ?? [];
+      } else {
+        certificationList.value = [];
+      }
+    } catch (e) {
+      print("Error fetching certificates: $e");
+    } finally {
       isLoading(false);
     }
   }

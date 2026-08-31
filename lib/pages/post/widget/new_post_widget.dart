@@ -148,7 +148,7 @@ Widget dropdown(PostController postcontroller) {
             decoration: const InputDecoration(
               border: InputBorder.none,
             ),
-            value: postcontroller.blood.value,
+            initialValue: postcontroller.blood.value,
             items: AppString.organizationcategory
                 .map((item) => DropdownMenuItem(
                       value: item,

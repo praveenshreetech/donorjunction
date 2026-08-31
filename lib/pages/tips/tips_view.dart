@@ -65,6 +65,13 @@ class TipsView extends StatelessWidget {
                       "${AppString.tipsUrl}${tipsviewcontroller.tips.value.image}",
                       width: 100.w,
                       height: 110.h,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          color: AppColors.primarywhite,
+                          child: Icon(Icons.broken_image, size: 100.w, color: Colors.grey),
+                        );
+                      },
                     ),
                   ),
                 ],

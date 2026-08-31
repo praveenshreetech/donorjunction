@@ -1,17 +1,19 @@
 class AppString {
   static String hBaseUrl =
-      "https://shreetechhub.com/demosite/donorjunction/api/hospital/";
-  static String baseUrl = "https://shreetechhub.com/demosite/donorjunction/api/donor/";
+      "http://192.168.1.55/donorjunction_full/donorjunction_api/index.php/api/hospital/";
+  static String baseUrl = "http://192.168.1.55/donorjunction_full/donorjunction_api/index.php/api/donor/";
 
   static String imgUrl =
-      "https://shreetechhub.com/demosite/donorjunction/assets/uploads/";
+      "http://192.168.1.55/donorjunction_full/donorjunction_api/assets/uploads/";
 
   static String tipsUrl =
-      "https://shreetechhub.com/demosite/donorjunction/assets/assets/media/tips/";
+      "http://192.168.1.55/donorjunction_full/donorjunction_api/assets/uploads/";
 
   static String mapKey = "AIzaSyBTSikEuYxDhHGFq6JBITLvpTfzc7KRkfk";
 
-  static String chatURI = 'https://shreetechhub.com/demosite/donorjunction/api/chats/';
+  static String chatURI = 'http://192.168.1.55/donorjunction_full/donorjunction_api/index.php/api/chats/';
+
+ // http://192.168.1.55/donorjunction_full/donorjunction_api
 
   static var organizationcategory = [
     'Select blood group',

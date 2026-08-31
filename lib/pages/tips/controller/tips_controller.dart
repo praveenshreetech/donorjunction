@@ -9,14 +9,18 @@ class TipsController extends GetxController {
   RxBool isLoading = false.obs;
 
   getAllTips() async {
-    isLoading(true);
-    var result = await NetworkHandler.get("${AppString.baseUrl}getAllTips");
-    if (result['success']) {
-      HealthTipsModel healthTipsModel = HealthTipsModel.fromJson(result);
-      allTips.value = healthTipsModel.data ?? [];
-      isLoading(false);
-    } else {
-      allTips.value = [];
+    try {
+      isLoading(true);
+      var result = await NetworkHandler.get("${AppString.baseUrl}getAllTips");
+      if (result['success']) {
+        HealthTipsModel healthTipsModel = HealthTipsModel.fromJson(result);
+        allTips.value = healthTipsModel.data ?? [];
+      } else {
+        allTips.value = [];
+      }
+    } catch (e) {
+      print("Error fetching tips: $e");
+    } finally {
       isLoading(false);
     }
   }

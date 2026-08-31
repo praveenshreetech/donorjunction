@@ -26,27 +26,44 @@ class Certification extends StatelessWidget {
           ),
           body: certificationController.isLoading.value
               ? const Loader()
-              : SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      SizedBox(
-                        height: 10.h,
+              : certificationController.certificationList.isEmpty
+                  ? Column(
+                      children: [
+                        SizedBox(
+                          height: 60.h,
+                        ),
+                        Center(
+                          child: Text(
+                            "No certification list in your account.",
+                            style: NeedFunction.fontstyle(TextStyle(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 14.sp)),
+                          ),
+                        ),
+                      ],
+                    )
+                  : SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                          Column(
+                            children: List.generate(
+                                certificationController
+                                    .certificationList.length, (index) {
+                              return certifiContainer(
+                                certificationController
+                                    .certificationList[index],
+                              );
+                            }),
+                          ),
+                          SizedBox(
+                            height: 10.h,
+                          ),
+                        ],
                       ),
-                      Column(
-                        children: List.generate(
-                            certificationController.certificationList.length,
-                            (index) {
-                          return certifiContainer(
-                            certificationController.certificationList[index],
-                          );
-                        }),
-                      ),
-                      SizedBox(
-                        height: 10.h,
-                      ),
-                    ],
-                  ),
-                ),
+                    ),
         ));
   }
 }

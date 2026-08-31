@@ -46,7 +46,7 @@ class HomeController extends GetxController {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var id = prefs.getString("id");
     var result =
-        await NetworkHandler.get("${AppString.baseUrl}/getMyNotification/$id");
+        await NetworkHandler.get("${AppString.baseUrl}getMyNotification/$id");
     if (result['success']) {
       NotificationModel notificationModel = NotificationModel.fromJson(result);
       notificationList.value = notificationModel.data ?? [];
