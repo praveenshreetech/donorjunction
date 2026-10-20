@@ -16,8 +16,6 @@ class Tips extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() => Scaffold(
           appBar: AppBar(
-            automaticallyImplyLeading: false,
-            centerTitle: true,
             title: Text(
               "Health Tips",
               style: NeedFunction.fontstyle(TextStyle(

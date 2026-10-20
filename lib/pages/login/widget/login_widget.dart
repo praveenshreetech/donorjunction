@@ -4,6 +4,7 @@ import 'package:donorjunction/values/colors.dart';
 import 'package:donorjunction/values/images.dart';
 import 'package:donorjunction/values/needfunction.dart';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -14,7 +15,6 @@ Widget bottomTC(
 ) {
   return Container(
     padding: EdgeInsets.symmetric(horizontal: 30.w),
-    height: 50.h,
     child: Obx(
       () => CheckboxListTile(
         activeColor: AppColors.primaryColor,
@@ -34,7 +34,11 @@ Widget bottomTC(
                       fontWeight: FontWeight.normal,
                       fontSize: 10.sp,
                       color: AppColors.primaryColor,
-                    )),
+                    ),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () {
+                        Get.toNamed(AppRouters.termsandprivacy);
+                      }),
                 TextSpan(
                     text: 'and ',
                     style: TextStyle(
@@ -48,16 +52,17 @@ Widget bottomTC(
                       fontWeight: FontWeight.normal,
                       fontSize: 10.sp,
                       color: AppColors.primaryColor,
-                    )),
+                    ),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () {
+                        Get.toNamed(AppRouters.termsandprivacy);
+                      }),
               ]),
         ),
         value: onvalue.value,
         controlAffinity: ListTileControlAffinity.leading,
         onChanged: (bool? value) {
-          onvalue.value = value!;
-          if (onvalue.value) {
-            Get.toNamed(AppRouters.termsandprivacy);
-          }
+          onvalue.value = value ?? false;
         },
       ),
     ),

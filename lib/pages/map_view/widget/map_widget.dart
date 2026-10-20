@@ -1,12 +1,160 @@
 import 'package:donorjunction/model/donor_model.dart';
 import 'package:donorjunction/networkhendler/network_hendler.dart';
 import 'package:donorjunction/pages/map_view/map_controller.dart';
+import 'package:donorjunction/routers/routers.dart';
 import 'package:donorjunction/values/colors.dart';
 import 'package:donorjunction/values/images.dart';
 import 'package:donorjunction/values/needfunction.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
+
+Widget donorCenterPopup(DonorData donor, DonorData logindonor) {
+  final bloodGroup = donor.bloodGroup ?? "";
+  final name = donor.name ?? "Donor";
+  final location = "${donor.city ?? ""}, ${donor.state ?? ""}".trim();
+
+  return Dialog(
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+    elevation: 8,
+    backgroundColor: AppColors.primarywhite,
+    child: Container(
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+      width: 310.w,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryColor,
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                child: Text(
+                  bloodGroup,
+                  style: TextStyle(
+                    color: AppColors.primarywhite,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16.sp,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: () => Get.back(),
+                child: Icon(Icons.close, color: AppColors.primaryGrey, size: 24.sp),
+              ),
+            ],
+          ),
+          SizedBox(height: 15.h),
+          CircleAvatar(
+            radius: 40.r,
+            backgroundImage: donor.image == null || donor.image!.isEmpty
+                ? AssetImage(AppImages.userimage) as ImageProvider
+                : NetworkImage(NetworkHandler.buildImageUrl("donors/${donor.id}/${donor.image}")),
+          ),
+          SizedBox(height: 10.h),
+          Text(
+            name,
+            style: NeedFunction.fontstyle(
+              TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 18.sp,
+                color: AppColors.primaryblock,
+              ),
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 5.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.location_on, size: 16.sp, color: AppColors.primaryColor),
+              SizedBox(width: 4.w),
+              Flexible(
+                child: Text(
+                  location.isEmpty ? "Location Not Available" : location,
+                  style: NeedFunction.fontstyle(
+                    TextStyle(fontSize: 13.sp, color: AppColors.lightTextColor),
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 20.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _actionIconButton(
+                icon: Icons.chat_bubble,
+                label: "Chat",
+                color: AppColors.primaryColor,
+                onTap: () {
+                  Get.back();
+                  Get.toNamed(
+                    AppRouters.chatpage,
+                    arguments: [
+                      {"r_id": donor.id ?? ""},
+                      {"h_id": ""},
+                      {"image": donor.image ?? ""},
+                      {"name": donor.name ?? ""},
+                      {"number": donor.mobileNumber ?? ""},
+                    ],
+                  );
+                },
+              ),
+              _actionIconButton(
+                icon: Icons.share,
+                label: "Share",
+                color: Colors.blueAccent,
+                onTap: () {
+                  String mapurl = (donor.latitude != null && donor.longitude != null)
+                      ? 'https://www.google.com/maps/search/?api=1&query=${donor.latitude},${donor.longitude}'
+                      : location;
+                  Share.share(
+                    '🩸 Blood Donor Details:\nName: $name\nBlood Group: $bloodGroup\nLocation: $location\nMap: $mapurl',
+                  );
+                },
+              ),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget _actionIconButton({
+  required IconData icon,
+  required String label,
+  required Color color,
+  required VoidCallback onTap,
+}) {
+  return GestureDetector(
+    onTap: onTap,
+    child: Column(
+      children: [
+        CircleAvatar(
+          radius: 24.r,
+          // ignore: deprecated_member_use
+          backgroundColor: color.withOpacity(0.15),
+          child: Icon(icon, color: color, size: 22.sp),
+        ),
+        SizedBox(height: 5.h),
+        Text(
+          label,
+          style: NeedFunction.fontstyle(
+            TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: AppColors.primaryblock),
+          ),
+        ),
+      ],
+    ),
+  );
+}
 
 Widget userBottomBar(DonorData donor, DonorData logindonor) {
   return SizedBox(

@@ -15,7 +15,6 @@ class TipsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
         title: Text(
           "Health Tips",
           style: NeedFunction.fontstyle(TextStyle(
@@ -28,55 +27,58 @@ class TipsView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(
-              height: 2.h,
-            ),
-            SizedBox(
-              width: Get.width,
-              height: 200.h,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Container(
-                    width: Get.width,
-                    height: 100.h,
-                    margin: EdgeInsets.symmetric(horizontal: 15.w),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AppColors.primaryColor,
-                        width: 2.w,
-                      ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        tipsviewcontroller.tips.value.title ?? "",
-                        style: NeedFunction.fontstyle(
-                          TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18.sp,
-                              color: AppColors.primaryColor),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: -10.h,
-                    child: Image.network(
-                      "${AppString.tipsUrl}${tipsviewcontroller.tips.value.image}",
-                      width: 100.w,
-                      height: 110.h,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          color: AppColors.primarywhite,
-                          child: Icon(Icons.broken_image, size: 100.w, color: Colors.grey),
-                        );
-                      },
-                    ),
-                  ),
-                ],
+            SizedBox(height: 15.h),
+            
+            // Tip Image
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12.r),
+              child: Image.network(
+                "${AppString.tipsUrl}${tipsviewcontroller.tips.value.image}",
+                width: 140.w,
+                height: 140.h,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    width: 140.w,
+                    height: 140.h,
+                    color: AppColors.primarywhite,
+                    child: Icon(Icons.broken_image, size: 80.w, color: Colors.grey),
+                  );
+                },
               ),
             ),
+            
+            SizedBox(height: 15.h),
+            
+            // Title Box (Positioned cleanly below the image)
+            Container(
+              width: Get.width,
+              margin: EdgeInsets.symmetric(horizontal: 18.w),
+              padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 15.w),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10.r),
+                border: Border.all(
+                  color: AppColors.primaryColor,
+                  width: 2.w,
+                ),
+              ),
+              child: Center(
+                child: Text(
+                  tipsviewcontroller.tips.value.title ?? "",
+                  textAlign: TextAlign.center,
+                  style: NeedFunction.fontstyle(
+                    TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18.sp,
+                        color: AppColors.primaryColor),
+                  ),
+                ),
+              ),
+            ),
+            
+            SizedBox(height: 20.h),
+            
+            // Description Text
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 18.w),
               child: Text(
@@ -84,13 +86,13 @@ class TipsView extends StatelessWidget {
                 textAlign: TextAlign.justify,
                 style: NeedFunction.fontstyle(TextStyle(
                   fontWeight: FontWeight.w500,
-                  fontSize: 16.sp,
+                  fontSize: 15.sp,
+                  height: 1.5,
                 )),
               ),
             ),
-            SizedBox(
-              height: 20.h,
-            ),
+            
+            SizedBox(height: 25.h),
           ],
         ),
       ),

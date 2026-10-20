@@ -91,7 +91,8 @@ class UserEditController extends GetxController {
         email: mailcontroller.text.trim(),
         gender: gender.value == "Gender" ? "" : gender.value,
         blood_group: donor.value.bloodGroup ?? "",
-        last_donate: donationDate.value == "Last blood donation date"
+        last_donate: (donationDate.value == "Last blood donation date" ||
+                donationDate.value == "Never Donated")
             ? ""
             : donationDate.value,
         address: '$address1,$address2,$address3',
@@ -133,7 +134,11 @@ class UserEditController extends GetxController {
     namecontroller.text = donor.value.name ?? "";
     mailcontroller.text = donor.value.gmail ?? "";
     dob.value = donor.value.dateOfBirth ?? "";
-    donationDate.value = donor.value.lastDonate ?? "";
+    donationDate.value = (donor.value.lastDonate == null ||
+            donor.value.lastDonate == "" ||
+            donor.value.lastDonate == "0000-00-00")
+        ? "Never Donated"
+        : donor.value.lastDonate!;
     gender.value =
         donor.value.gender == "" ? "Gender" : donor.value.gender ?? "";
     countrycontroller.text = donor.value.country ?? "";

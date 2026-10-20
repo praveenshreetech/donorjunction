@@ -1,17 +1,33 @@
 class AppString {
+  // static String hBaseUrl =
+  //     "http://192.168.1.55/donorjunction_full/donorjunction_api/index.php/api/hospital/";
+  // static String baseUrl = "http://192.168.1.55/donorjunction_full/donorjunction_api/index.php/api/donor/";
+
+  // static String imgUrl =
+  //     "http://192.168.1.55/donorjunction_full/donorjunction_api/assets/uploads/";
+
+  // static String tipsUrl =
+  //     "http://192.168.1.55/donorjunction_full/donorjunction_api/assets/uploads/";
+
+  // static String mapKey = "AIzaSyBTSikEuYxDhHGFq6JBITLvpTfzc7KRkfk";
+
+  // static String chatURI = 'http://192.168.1.55/donorjunction_full/donorjunction_api/index.php/api/chats/';
+
+// --------------------------------------------------------------------------------  
+
   static String hBaseUrl =
-      "http://192.168.1.55/donorjunction_full/donorjunction_api/index.php/api/hospital/";
-  static String baseUrl = "http://192.168.1.55/donorjunction_full/donorjunction_api/index.php/api/donor/";
+      "https://shreetechhub.com/demosite/donorjunction_api/index.php/api/hospital/";
+  static String baseUrl = "https://shreetechhub.com/demosite/donorjunction_api/index.php/api/donor/";
 
   static String imgUrl =
-      "http://192.168.1.55/donorjunction_full/donorjunction_api/assets/uploads/";
+      "https://shreetechhub.com/demosite/donorjunction_api/assets/uploads/";
 
   static String tipsUrl =
-      "http://192.168.1.55/donorjunction_full/donorjunction_api/assets/uploads/";
+      "https://shreetechhub.com/demosite/donorjunction_api/assets/uploads/";
 
   static String mapKey = "AIzaSyBTSikEuYxDhHGFq6JBITLvpTfzc7KRkfk";
 
-  static String chatURI = 'http://192.168.1.55/donorjunction_full/donorjunction_api/index.php/api/chats/';
+  static String chatURI = 'https://shreetechhub.com/demosite/donorjunction_api/index.php/api/chats/';
 
  // http://192.168.1.55/donorjunction_full/donorjunction_api
 

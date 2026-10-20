@@ -28,7 +28,7 @@ class Welcome extends StatelessWidget {
               ),
               Container(
                 width: Get.width,
-                height: 386,
+                height: 320.h,
                 decoration: BoxDecoration(
                   color: AppColors.lightTextColor.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.only(
@@ -74,10 +74,16 @@ class Welcome extends StatelessWidget {
                 height: 20.h,
               ),
               const GuestBTN(),
+              SizedBox(
+                height: 20.h,
+              ),
+              bottomTC(logincontroller.tc),
+              SizedBox(
+                height: 20.h,
+              ),
             ],
           ),
         ),
-        bottomNavigationBar: bottomTC(logincontroller.tc),
       ),
     );
   }

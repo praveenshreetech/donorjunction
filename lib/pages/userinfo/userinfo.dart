@@ -70,7 +70,7 @@ class UserInfo extends StatelessWidget {
                             child: Icon(
                               Icons.edit,
                               size: 25.sp,
-                              color: AppColors.primaryblock,
+                              color: AppColors.primarywhite,
                             ),
                           ),
                         ),

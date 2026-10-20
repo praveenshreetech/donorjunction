@@ -19,13 +19,14 @@ AppBar chatListAppBar() {
   );
 }
 
-Widget chatListDonorContainer(DonorData data) {
+Widget chatListDonorContainer(DonorData data, {bool isUnread = false}) {
   return Container(
+    color: Colors.transparent,
     width: Get.width,
-    margin: EdgeInsets.symmetric(horizontal: 30.w, vertical: 15.h),
+    padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 15.h),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
           width: 50.w,
@@ -43,43 +44,55 @@ Widget chatListDonorContainer(DonorData data) {
         SizedBox(
           width: 15.w,
         ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              height: 5.h,
-            ),
-            Text(
-              data.name ?? "",
-              style: NeedFunction.fontstyle(
-                  TextStyle(fontWeight: FontWeight.w500, fontSize: 14.sp)),
-            ),
-            SizedBox(
-              height: 2.h,
-            ),
-            Text(
-              data.city ?? "",
-              style: NeedFunction.fontstyle(
-                TextStyle(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 10.sp,
-                    color: AppColors.lightTextColor),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 5.h,
               ),
+              Text(
+                data.name ?? "",
+                style: NeedFunction.fontstyle(
+                    TextStyle(fontWeight: FontWeight.w500, fontSize: 14.sp)),
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              Text(
+                data.city ?? "",
+                style: NeedFunction.fontstyle(
+                  TextStyle(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 10.sp,
+                      color: AppColors.lightTextColor),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (isUnread)
+          Container(
+            width: 12.r,
+            height: 12.r,
+            decoration: BoxDecoration(
+              color: AppColors.primaryColor,
+              shape: BoxShape.circle,
             ),
-          ],
-        )
+          ),
       ],
     ),
   );
 }
 
-Widget chatListHospitalContainer(HospitalDetails data) {
+Widget chatListHospitalContainer(HospitalDetails data, {bool isUnread = false}) {
   return Container(
+    color: Colors.transparent,
     width: Get.width,
-    margin: EdgeInsets.symmetric(horizontal: 30.w, vertical: 15.h),
+    padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 15.h),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
           width: 50.w,
@@ -95,31 +108,42 @@ Widget chatListHospitalContainer(HospitalDetails data) {
         SizedBox(
           width: 15.w,
         ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              height: 5.h,
-            ),
-            Text(
-              data.hospitalName ?? "",
-              style: NeedFunction.fontstyle(
-                  TextStyle(fontWeight: FontWeight.w500, fontSize: 14.sp)),
-            ),
-            SizedBox(
-              height: 2.h,
-            ),
-            Text(
-              data.category ?? "",
-              style: NeedFunction.fontstyle(
-                TextStyle(
-                    fontWeight: FontWeight.w400,
-                    fontSize: 10.sp,
-                    color: AppColors.lightTextColor),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 5.h,
               ),
+              Text(
+                data.hospitalName ?? "",
+                style: NeedFunction.fontstyle(
+                    TextStyle(fontWeight: FontWeight.w500, fontSize: 14.sp)),
+              ),
+              SizedBox(
+                height: 2.h,
+              ),
+              Text(
+                data.category ?? "",
+                style: NeedFunction.fontstyle(
+                  TextStyle(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 10.sp,
+                      color: AppColors.lightTextColor),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (isUnread)
+          Container(
+            width: 12.r,
+            height: 12.r,
+            decoration: BoxDecoration(
+              color: AppColors.primaryColor,
+              shape: BoxShape.circle,
             ),
-          ],
-        )
+          ),
       ],
     ),
   );
@@ -160,15 +184,6 @@ AppBar chatAppBar(String id, String image, bool isHospital, String name,
             SizedBox(
               height: 2.h,
             ),
-            // Text(
-            //   donor.city ?? " ",
-            //   style: NeedFunction.fontstyle(
-            //     TextStyle(
-            //         fontWeight: FontWeight.w400,
-            //         fontSize: 10.sp,
-            //         color: AppColors.lightTextColor),
-            //   ),
-            // ),
           ],
         )
       ],

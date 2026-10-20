@@ -94,7 +94,8 @@ class RegistrationController extends GetxController {
           email: !emailcheck.value ? "" : mailcontroller.text.trim(),
           gender: gender.value == "Gender" ? "" : gender.value,
           blood_group: blood.value,
-          last_donate: donationDate.value == "Last blood donation date"
+          last_donate: (donationDate.value == "Last blood donation date" ||
+                  donationDate.value == "Never Donated")
               ? ""
               : donationDate.value,
           address: '$address1,$address2,$address3',

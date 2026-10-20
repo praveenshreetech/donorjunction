@@ -11,6 +11,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class NeedFunction {
   DateTime? lastpressed;
@@ -25,6 +26,33 @@ class NeedFunction {
         textColor: AppColors.primarywhite,
         gravity: ToastGravity.CENTER,
         msg: msg);
+  }
+
+  static DateTime? parseDateSafely(String? dateStr) {
+    if (dateStr == null) return null;
+    final trimmed = dateStr.trim();
+    if (trimmed.isEmpty || trimmed.toLowerCase() == 'null') return null;
+
+    final standard = DateTime.tryParse(trimmed);
+    if (standard != null) return standard;
+
+    const formats = [
+      "MM-dd-yyyy",
+      "dd-MM-yyyy",
+      "yyyy-MM-dd",
+      "MM/dd/yyyy",
+      "dd/MM/yyyy",
+      "yyyy/MM/dd",
+      "dd-MM-yyyy HH:mm:ss",
+      "yyyy-MM-dd HH:mm:ss",
+    ];
+
+    for (final fmt in formats) {
+      try {
+        return DateFormat(fmt).parseStrict(trimmed);
+      } catch (_) {}
+    }
+    return null;
   }
 
   getLoginUserDetails() async {
@@ -42,26 +70,22 @@ class NeedFunction {
     }
   }
 
-  bloodreadyImg(String date) {
-    DateTime tempDate = DateFormat("MM-dd-yyyy").parse(date);
-
-    final birthday = DateTime(tempDate.year, tempDate.month, tempDate.day);
-    final date2 = DateTime.now();
-    final difference = date2.difference(birthday).inDays;
-    final pre = difference / 90 * 100;
-    int redy = pre.round();
-
-    return redy > 90 ? AppImages.ready : AppImages.notready;
+  bloodreadyImg(String? date) {
+    final parsed = parseDateSafely(date);
+    if (parsed == null) {
+      return AppImages.ready;
+    }
+    final difference = DateTime.now().difference(parsed).inDays;
+    return difference >= 90 ? AppImages.ready : AppImages.notready;
   }
 
-  bloodreadyStr(String date) {
-    DateTime tempDate = DateFormat("MM-dd-yyyy").parse(date);
-    final birthday = DateTime(tempDate.year, tempDate.month, tempDate.day);
-    final date2 = DateTime.now();
-    final difference = date2.difference(birthday).inDays;
-    final pre = difference / 90 * 100;
-    int redy = pre.round();
-    return redy > 90 ? "Ready" : "NotReady";
+  String bloodreadyStr(String? date) {
+    final parsed = parseDateSafely(date);
+    if (parsed == null) {
+      return "Ready";
+    }
+    final difference = DateTime.now().difference(parsed).inDays;
+    return difference >= 90 ? "Ready" : "NotReady";
   }
 
   getDonorDetails(String id) async {
@@ -75,10 +99,28 @@ class NeedFunction {
   }
 
   makeCall(String usernumber, String tonumber) async {
-    var result = await NetworkHandler.call(
-        "${AppString.baseUrl}connect_my_call/$usernumber/$tonumber");
-    if (result['success']) {
-    } else {}
+    String cleanNumber = tonumber.replaceAll(RegExp(r'[^\d+]'), '').trim();
+    if (cleanNumber.isEmpty) {
+      toastmsg("Donor phone number is not available.");
+      return;
+    }
+    try {
+      if (usernumber.isNotEmpty) {
+        NetworkHandler.call(
+            "${AppString.baseUrl}connect_my_call/$usernumber/$cleanNumber");
+      }
+    } catch (_) {}
+
+    try {
+      final Uri callUri = Uri.parse('tel:$cleanNumber');
+      if (await canLaunchUrl(callUri)) {
+        await launchUrl(callUri);
+      } else {
+        await launchUrl(callUri, mode: LaunchMode.externalApplication);
+      }
+    } catch (e) {
+      toastmsg("Calling $cleanNumber...");
+    }
   }
 
   getLocationInAddress(String address) async {
@@ -89,12 +131,15 @@ class NeedFunction {
   }
 
   String blogDate(String date) {
-    DateTime parseDate = DateFormat("dd-MM-yyyy").parse(date);
-    var inputDate = DateTime.parse(parseDate.toString());
-    var outputFormat = DateFormat('dd MMM');
-    var outputDate = outputFormat.format(inputDate);
-
-    return outputDate;
+    try {
+      final parsed = parseDateSafely(date);
+      if (parsed != null) {
+        return DateFormat('dd MMM').format(parsed);
+      }
+      return date;
+    } catch (_) {
+      return date;
+    }
   }
 
   Future<bool> gusetcheck() async {

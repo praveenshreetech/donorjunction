@@ -44,6 +44,7 @@ class Home extends StatelessWidget {
                         height: 25.h,
                       ),
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           categoryContainer(() {
                             Get.toNamed(AppRouters.tips);
@@ -52,7 +53,7 @@ class Home extends StatelessWidget {
                             bool guset = await NeedFunction().gusetcheck();
                             if (guset) {
                               NeedFunction.toastmsg(
-                                  "You are in a guest account. Please log in. ");
+                                  "You are in a guest account. Please log in. ");
                             } else {
                               Get.toNamed(AppRouters.chatlist);
                             }
@@ -61,7 +62,7 @@ class Home extends StatelessWidget {
                             bool guset = await NeedFunction().gusetcheck();
                             if (guset) {
                               NeedFunction.toastmsg(
-                                  "You are in a guest account. Please log in. ");
+                                  "You are in a guest account. Please log in. ");
                             } else {
                               bool onlocation =
                                   await Mapfunction().onLocation();
@@ -76,6 +77,7 @@ class Home extends StatelessWidget {
                         height: 30.h,
                       ),
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           categoryContainer(() async {
                             bool guset = await NeedFunction().gusetcheck();

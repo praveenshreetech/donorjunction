@@ -39,12 +39,46 @@ class ViewMap extends StatelessWidget {
                     : GoogleMap(
                         zoomControlsEnabled: false,
                         zoomGesturesEnabled: true,
+                        myLocationEnabled: true,
+                        myLocationButtonEnabled: false,
                         circles: mapcontroller.mapCircle,
                         markers: Set<Marker>.of(mapcontroller.markers),
                         initialCameraPosition:
                             mapcontroller.currentPosition.value,
                         onMapCreated: mapcontroller.onmapcreated,
                       ),
+                Positioned(
+                  bottom: 65.h,
+                  right: 15.w,
+                  child: GestureDetector(
+                    onTap: () {
+                      mapcontroller.checkpermission();
+                      mapcontroller.placeController.text = "";
+                    },
+                    child: Container(
+                      width: 45.w,
+                      height: 45.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.primarywhite,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black26,
+                            blurRadius: 6.r,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: Icon(
+                          Icons.my_location,
+                          color: Colors.blueAccent,
+                          size: 24.sp,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                 Positioned(
                   bottom: 0,
                   child: Container(
@@ -55,33 +89,24 @@ class ViewMap extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                            child: TextFormField(
-                          controller: mapcontroller.placeController,
-                          onChanged: (value) {
-                            mapcontroller.getSuggestion(value);
-                          },
-                          decoration: InputDecoration(
+                          child: TextFormField(
+                            controller: mapcontroller.placeController,
+                            onChanged: (value) {
+                              mapcontroller.getSuggestion(value);
+                            },
+                            decoration: InputDecoration(
                               border: InputBorder.none,
-                              hintText: 'Search',
-                              hintStyle: NeedFunction.fontstyle(TextStyle(
+                              hintText: 'Search location...',
+                              hintStyle: NeedFunction.fontstyle(
+                                TextStyle(
                                   fontWeight: FontWeight.normal,
                                   fontSize: 12.sp,
-                                  color: AppColors.lightTextColor))),
-                        )),
-                        SizedBox(
-                          width: 10.w,
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            mapcontroller.checkpermission();
-                            mapcontroller.placeController.text = "";
-                          },
-                          child: Icon(
-                            Icons.location_on,
-                            color: AppColors.primaryColor,
-                            size: 25.sp,
+                                  color: AppColors.lightTextColor,
+                                ),
+                              ),
+                            ),
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),

@@ -37,10 +37,14 @@ Widget postContainer(PostData data, DonorData donordata) {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10.r),
                       image: DecorationImage(
-                          image: NetworkImage(
-                            NetworkHandler.buildImageUrl(
-                                "donors/${donordata.id}/${data.image}"),
-                          ),
+                          image: (data.image == null ||
+                                  data.image == "" ||
+                                  data.image == "null")
+                              ? AssetImage(AppImages.profileBg) as ImageProvider
+                              : NetworkImage(
+                                  NetworkHandler.buildImageUrl(
+                                      "donors/${data.publisherId ?? donordata.id}/${data.image}"),
+                                ),
                           fit: BoxFit.cover),
                     ),
                   ),
@@ -53,10 +57,15 @@ Widget postContainer(PostData data, DonorData donordata) {
                     children: [
                       CircleAvatar(
                         radius: 15.r,
-                        backgroundImage: donordata.image == ""
-                            ? AssetImage(AppImages.userimage)
-                            : NetworkImage(NetworkHandler.buildImageUrl(
-                                'donors/${donordata.id}/${donordata.image}')),
+                        backgroundImage: (data.publisherImage != null &&
+                                data.publisherImage != "" &&
+                                data.publisherImage != "null")
+                            ? NetworkImage(NetworkHandler.buildImageUrl(
+                                'donors/${data.publisherId}/${data.publisherImage}'))
+                            : (donordata.image == "" || donordata.image == null
+                                ? AssetImage(AppImages.userimage) as ImageProvider
+                                : NetworkImage(NetworkHandler.buildImageUrl(
+                                    'donors/${donordata.id}/${donordata.image}'))),
                       ),
                       SizedBox(
                         width: 5.w,
@@ -64,7 +73,7 @@ Widget postContainer(PostData data, DonorData donordata) {
                       SizedBox(
                         width: 100.w,
                         child: Text(
-                          "${donordata.name} ",
+                          "${(data.publisherName != null && data.publisherName!.isNotEmpty) ? data.publisherName : donordata.name} ",
                           style: NeedFunction.fontstyle(
                             TextStyle(
                                 shadows: [Shadow(blurRadius: 5.r)],
@@ -85,8 +94,12 @@ Widget postContainer(PostData data, DonorData donordata) {
                     onTap: () {
                       String mapurl =
                           'https://www.google.com/maps/search/?api=1&query=${data.latitude},${data.longitude}';
+                      String mobile = (data.publisherMobile != null &&
+                              data.publisherMobile!.isNotEmpty)
+                          ? data.publisherMobile!
+                          : (donordata.mobileNumber ?? "");
                       Share.share(
-                        'Your nearby location needs someone with a ${data.bloodGroup} blood group. \nContact person number: ${donordata.mobileNumber} \nLocation: $mapurl\nIf you are a new user, download the app: https://play.google.com/store/apps/details?id=com.userjunction',
+                        'Your nearby location needs someone with a ${data.bloodGroup} blood group. \nContact person number: $mobile \nLocation: $mapurl\nIf you are a new user, download the app: https://play.google.com/store/apps/details?id=com.userjunction',
                       );
                     },
                     child: Container(

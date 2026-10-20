@@ -118,7 +118,13 @@ class ChatList extends StatelessWidget {
                                   children: List.generate(
                                       chatlistController.chatDonors.length,
                                       (index) {
+                                    bool isUnread = index <
+                                            chatlistController.dChatList.length &&
+                                        chatlistController
+                                                .dChatList[index].unread ==
+                                            1;
                                     return GestureDetector(
+                                      behavior: HitTestBehavior.opaque,
                                       onTap: () {
                                         Get.toNamed(
                                           AppRouters.chatpage,
@@ -147,10 +153,13 @@ class ChatList extends StatelessWidget {
                                                   ""
                                             },
                                           ],
-                                        );
+                                        )?.then((_) {
+                                          chatlistController.getChatList(showLoader: false);
+                                        });
                                       },
                                       child: chatListDonorContainer(
-                                          chatlistController.chatDonors[index]),
+                                          chatlistController.chatDonors[index],
+                                          isUnread: isUnread),
                                     );
                                   }),
                                 )
@@ -174,7 +183,13 @@ class ChatList extends StatelessWidget {
                                   children: List.generate(
                                       chatlistController.chatHospitals.length,
                                       (index) {
+                                    bool isUnread = index <
+                                            chatlistController.hChatList.length &&
+                                        chatlistController
+                                                .hChatList[index].unread ==
+                                            1;
                                     return GestureDetector(
+                                      behavior: HitTestBehavior.opaque,
                                       onTap: () {
                                         Get.toNamed(
                                           AppRouters.chatpage,
@@ -210,11 +225,14 @@ class ChatList extends StatelessWidget {
                                                   ""
                                             },
                                           ],
-                                        );
+                                        )?.then((_) {
+                                          chatlistController.getChatList(showLoader: false);
+                                        });
                                       },
                                       child: chatListHospitalContainer(
                                           chatlistController
-                                              .chatHospitals[index]),
+                                              .chatHospitals[index],
+                                          isUnread: isUnread),
                                     );
                                   }),
                                 ),

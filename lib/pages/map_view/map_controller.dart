@@ -42,15 +42,6 @@ class MapController extends GetxController {
           zoom: 12.7);
       markers.clear();
       mapCircle.clear();
-      markers.add(
-        Marker(
-          markerId: const MarkerId('you'),
-          position: LatLng(locationData.latitude, locationData.longitude),
-          icon: BitmapDescriptor.bytes(
-            await Mapfunction().getImages(AppImages.uLocation, 30),
-          ),
-        ),
-      );
       mapCircle.add(
         Circle(
             circleId: const CircleId("cl"),
@@ -97,9 +88,8 @@ class MapController extends GetxController {
                 Rx<DonorData> donordata = DonorData().obs;
                 donordata.value = await NeedFunction()
                     .getDonorDetails(alldonorslist[i].id ?? "");
-                Get.bottomSheet(
-                  backgroundColor: Colors.transparent,
-                  userBottomBar(donordata.value, loginuser.value),
+                Get.dialog(
+                  donorCenterPopup(donordata.value, loginuser.value),
                 );
               },
               icon: BitmapDescriptor.bytes(
@@ -135,15 +125,6 @@ class MapController extends GetxController {
 
     markers.clear();
     mapCircle.clear();
-    markers.add(
-      Marker(
-        markerId: const MarkerId('you'),
-        position: LatLng(location.latitude, location.longitude),
-        icon: BitmapDescriptor.bytes(
-          await Mapfunction().getImages(AppImages.uLocation, 30),
-        ),
-      ),
-    );
     mapCircle.add(
       Circle(
           circleId: const CircleId("cl"),

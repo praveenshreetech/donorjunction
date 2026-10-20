@@ -2,10 +2,7 @@ import 'dart:async';
 
 import 'package:app_settings/app_settings.dart';
 import 'package:donorjunction/model/donor_model.dart';
-import 'package:donorjunction/model/fcm_upload_model.dart';
-import 'package:donorjunction/networkhendler/network_hendler.dart';
 import 'package:donorjunction/values/needfunction.dart';
-import 'package:donorjunction/values/strings.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -27,9 +24,8 @@ class SettingsController extends GetxController {
     donor = await NeedFunction().getLoginUserDetails();
     onLocation.value = await location.serviceEnabled();
     SharedPreferences preferences = await SharedPreferences.getInstance();
-    String fcm = await messaging.getToken() ?? "";
     fingerprintlock.value = preferences.getBool("finger") ?? false;
-    notificationON.value = fcm == donor.value.fcmKey;
+    notificationON.value = preferences.getBool("noti") ?? true;
     Timer.periodic(const Duration(seconds: 2), (Timer t) async {
       onLocation.value = await location.serviceEnabled();
     });
@@ -63,32 +59,15 @@ class SettingsController extends GetxController {
 
   stopNotification() async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
-    String? id = preferences.getString("id");
     if (notificationON.value) {
-      await messaging.deleteToken();
       notificationON.value = false;
-      preferences.setBool("noti", false);
+      await preferences.setBool("noti", false);
+      NeedFunction.toastmsg("Notifications disabled.");
     } else {
       await messaging.requestPermission();
-      String? fcm = await messaging.getToken();
-      FcmModel fcmModel = FcmModel(
-          address: "",
-          country: "",
-          state: "",
-          city: "",
-          latitude: "",
-          longitude: "",
-          pincode: "",
-          donor_id: "$id",
-          fcm_key: "$fcm");
-      var result = await NetworkHandler.post(await fcmModel.tomap(),
-          "${AppString.baseUrl}update_fcm_location_det");
-      if (result['success']) {
-        notificationON.value = true;
-        preferences.setBool("noti", true);
-      } else {
-        NeedFunction.toastmsg('Something went wrong. Please try again');
-      }
+      notificationON.value = true;
+      await preferences.setBool("noti", true);
+      NeedFunction.toastmsg("Notifications enabled.");
     }
   }
 

@@ -18,6 +18,17 @@ class UserDetailEdit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          "Profile Details",
+          style: NeedFunction.fontstyle(
+            TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 18.sp,
+                color: AppColors.primaryColor),
+          ),
+        ),
+      ),
       body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 30.w),
           child: Obx(
@@ -25,19 +36,7 @@ class UserDetailEdit extends StatelessWidget {
               child: Column(
                 children: [
                   SizedBox(
-                    height: 50.h,
-                  ),
-                  Text(
-                    "Profile Details",
-                    style: NeedFunction.fontstyle(
-                      TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 18.sp,
-                          color: AppColors.primaryblock),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 20.h,
+                    height: 10.h,
                   ),
                   DetailContainer(
                       userEditcontroller: userEditcontroller,

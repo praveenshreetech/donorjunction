@@ -46,35 +46,47 @@ class ChatListModel {
 class DonorChatList {
   String? senderId;
   String? receiverId;
+  int? unread;
 
   DonorChatList({
     this.senderId,
     this.receiverId,
+    this.unread,
   });
 
   factory DonorChatList.fromJson(Map<String, dynamic> json) => DonorChatList(
         senderId: json["sender_id"]?.toString(),
         receiverId: json["receiver_id"]?.toString(),
+        unread: json["unread"] != null
+            ? int.tryParse(json["unread"].toString()) ?? 0
+            : 0,
       );
 
   Map<String, dynamic> toJson() => {
         "sender_id": senderId,
         "receiver_id": receiverId,
+        "unread": unread,
       };
 }
 
 class HChatList {
   String? hid;
+  int? unread;
 
   HChatList({
     this.hid,
+    this.unread,
   });
 
   factory HChatList.fromJson(Map<String, dynamic> json) => HChatList(
         hid: json["hid"]?.toString(),
+        unread: json["unread"] != null
+            ? int.tryParse(json["unread"].toString()) ?? 0
+            : 0,
       );
 
   Map<String, dynamic> toJson() => {
         "hid": hid,
+        "unread": unread,
       };
 }

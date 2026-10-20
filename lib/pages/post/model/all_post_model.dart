@@ -46,6 +46,9 @@ class PostData {
   String? validDate;
   String? description;
   String? publisherId;
+  String? publisherName;
+  String? publisherImage;
+  String? publisherMobile;
   String? address;
   String? publisherType;
   String? status;
@@ -62,6 +65,9 @@ class PostData {
     this.validDate,
     this.description,
     this.publisherId,
+    this.publisherName,
+    this.publisherImage,
+    this.publisherMobile,
     this.address,
     this.publisherType,
     this.status,
@@ -79,6 +85,9 @@ class PostData {
         validDate: json["valid_date"]?.toString(),
         description: json["description"]?.toString(),
         publisherId: json["publisher_id"]?.toString(),
+        publisherName: json["publisher_name"]?.toString(),
+        publisherImage: json["publisher_image"]?.toString(),
+        publisherMobile: json["publisher_mobile"]?.toString(),
         address: json["address"]?.toString(),
         publisherType: json["publisher_type"]?.toString(),
         status: json["status"]?.toString(),
@@ -100,6 +109,9 @@ class PostData {
         "valid_date": validDate,
         "description": description,
         "publisher_id": publisherId,
+        "publisher_name": publisherName,
+        "publisher_image": publisherImage,
+        "publisher_mobile": publisherMobile,
         "address": address,
         "publisher_type": publisherType,
         "status": status,

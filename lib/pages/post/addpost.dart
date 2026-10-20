@@ -57,7 +57,8 @@ class Addpost extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Row(
                   children: [
-                    dropdown(postcontroller),
+                    Expanded(child: dropdown(postcontroller)),
+                    SizedBox(width: 8.w),
                     Expanded(
                         child: postdatepick(
                             context, postcontroller.datecontroller))

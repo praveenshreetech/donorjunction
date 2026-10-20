@@ -27,10 +27,8 @@ class PostController extends GetxController {
 
   getAllPost() async {
     isLoading(true);
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    var id = prefs.getString("id");
     donor = await NeedFunction().getLoginUserDetails();
-    var result = await NetworkHandler.get("${AppString.baseUrl}getMyPost/$id");
+    var result = await NetworkHandler.get("${AppString.baseUrl}getAllPost");
     userconroller.getAllpost();
     if (result['success']) {
       AllPostModel allPostModel = AllPostModel.fromJson(result);

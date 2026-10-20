@@ -126,39 +126,42 @@ Widget circleBtn(VoidCallback ontap, String image) {
 Widget dropdown(PostController postcontroller) {
   return Card(
     child: Container(
-      padding: EdgeInsets.only(left: 10.w),
+      padding: EdgeInsets.symmetric(horizontal: 4.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10.r),
         color: AppColors.containerColor.withValues(alpha: 0.2),
       ),
       height: 45.h,
-      width: Get.width / 2.5,
       alignment: AlignmentDirectional.center,
       child: Obx(
         () => DropdownButtonFormField(
+            isExpanded: true,
             alignment: AlignmentDirectional.center,
             icon: const Visibility(
                 visible: false, child: Icon(Icons.arrow_downward)),
             style: NeedFunction.fontstyle(
               TextStyle(
                   fontWeight: FontWeight.w600,
-                  fontSize: 14.sp,
+                  fontSize: 13.sp,
                   color: AppColors.primaryblock),
             ),
             decoration: const InputDecoration(
               border: InputBorder.none,
+              contentPadding: EdgeInsets.zero,
             ),
             initialValue: postcontroller.blood.value,
             items: AppString.organizationcategory
                 .map((item) => DropdownMenuItem(
                       value: item,
                       child: Text(
-                        textAlign: TextAlign.center,
                         item.toString(),
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
                         style: NeedFunction.fontstyle(
                           TextStyle(
                               fontWeight: FontWeight.w600,
-                              fontSize: 14.sp,
+                              fontSize: 13.sp,
                               color: AppColors.primaryblock),
                         ),
                       ),
